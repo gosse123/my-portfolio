@@ -146,20 +146,13 @@ const submitBtn = document.getElementById('submit-btn');
 const formStatus = document.getElementById('form-status');
 
 /*
-  IMPORTANT — Ce formulaire est prêt à fonctionner mais nécessite un point de chute
-  pour recevoir réellement les emails, car un site statique ne peut pas envoyer
-  d'emails par lui-même. Deux options simples et gratuites :
-
-  1) Formspree (https://formspree.io) : crée un compte, récupère ton endpoint
-     du type "https://formspree.io/f/xxxxxxx" et remplace FORM_ENDPOINT ci-dessous.
-
-  2) Web3Forms (https://web3forms.com) : gratuit, sans backend, fonctionne aussi
-     avec un simple fetch() comme ci-dessous.
-
-  Tant que FORM_ENDPOINT n'est pas renseigné, le formulaire simule un envoi
-  réussi côté front (utile pour tester le design et l'UX).
+  Le formulaire envoie les données à Web3Forms (https://web3forms.com), qui se
+  charge de transformer la soumission en email envoyé à l'adresse liée à la
+  clé "access_key" (définie dans le champ caché du formulaire, index.html).
+  Le champ caché "botcheck" est un piège à robots fourni par Web3Forms :
+  s'il est coché, la soumission est silencieusement ignorée côté serveur.
 */
-const FORM_ENDPOINT = "https://api.web3forms.com/submit"; 
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 
 const validators = {
     name: (value) => value.trim().length >= 2 ? '' : 'Merci d\'indiquer votre nom complet.',
@@ -215,24 +208,25 @@ form.addEventListener('submit', async (e) => {
     formStatus.className = 'form-status';
 
     const payload = {
+        access_key: form.elements.access_key.value,
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
         subject: form.elements.subject.value.trim(),
-        message: form.elements.message.value.trim()
+        message: form.elements.message.value.trim(),
+        botcheck: form.elements.botcheck.checked
     };
 
     try{
-        if(FORM_ENDPOINT){
-            const response = await fetch(FORM_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(payload)
-            });
+        const response = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+        });
 
-            if(!response.ok) throw new Error('Erreur d\'envoi');
-        } else {
-            // Simulation d'un envoi (aucun endpoint configuré pour le moment)
-            await new Promise(resolve => setTimeout(resolve, 1200));
+        const result = await response.json();
+
+        if(!response.ok || !result.success){
+            throw new Error(result.message || 'Erreur d\'envoi');
         }
 
         showStatus('Message envoyé avec succès ! Je vous répondrai rapidement.', 'success');

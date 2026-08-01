@@ -269,8 +269,9 @@
             </div>
         </div>
 
-        <form class="contact-form reveal" id="contact-form" novalidate>
+        <form class="contact-form reveal" action="https://api.web3forms.com/submit" method="POST" id="contact-form" novalidate>
             <input type="hidden" name="access_key" value="d6a9d3ef-59f9-476e-95ad-856c87e823da">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
             <div class="form-row">
                 <div class="form-group">
                     <label for="name">Nom complet</label>
