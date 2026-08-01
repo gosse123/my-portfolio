@@ -159,7 +159,7 @@ const formStatus = document.getElementById('form-status');
   Tant que FORM_ENDPOINT n'est pas renseigné, le formulaire simule un envoi
   réussi côté front (utile pour tester le design et l'UX).
 */
-const FORM_ENDPOINT = ''; // <-- colle ici ton endpoint Formspree ou Web3Forms
+const FORM_ENDPOINT = "https://api.web3forms.com/submit"; 
 
 const validators = {
     name: (value) => value.trim().length >= 2 ? '' : 'Merci d\'indiquer votre nom complet.',
