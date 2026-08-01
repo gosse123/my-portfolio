@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gosse Nahounou | Développeur Web & Logiciel</title>
+<meta name="description" content="Portfolio de Gosse Nahounou, étudiant en Mathématiques et Informatique à l'UVBF, développeur Rust / Web / Backend basé à Ouagadougou.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="#home" class="logo">Gosse<span>.</span></a>
+
+    <div class="nav-wrapper">
+        <nav id="navbar">
+            <a href="#home" class="active" data-section="home">Home</a>
+            <a href="#services" data-section="services">Services</a>
+            <a href="#skills" data-section="skills">Skills</a>
+            <a href="#education" data-section="education">Education</a>
+            <a href="#experience" data-section="experience">Experience</a>
+            <a href="#contact" data-section="contact">Contact</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Changer de thème">
+            <i class='bx bx-moon'></i>
+            <i class='bx bx-sun'></i>
+        </button>
+
+        <i class='bx bx-menu' id="menu-icon"></i>
+    </div>
+</header>
+
+<!-- ============================================
+     HOME
+     ============================================ -->
+<section class="home" id="home">
+    <div class="home-img">
+        <img src="main-removebg-preview.png" alt="Photo de Gosse Nahounou">
+    </div>
+    <div class="home-content">
+        <span class="eyebrow">Bienvenue sur mon portfolio</span>
+        <h1>Salut, moi c'est <span>Gosse</span></h1>
+        <h3 class="typing-text">Je suis <span id="typed-text"></span></h3>
+        <p>
+            Étudiant en Mathématiques et Informatique (spécialité Modélisation et Calcul Scientifique)
+            à l'Université Virtuelle du Burkina Faso, je conçois des applications performantes en
+            Rust, TypeScript et Python. Passionné par les systèmes réseau et les architectures backend,
+            je transforme des idées en produits concrets — comme Toolé, mon application de transfert
+            de fichiers pair-à-pair.
+        </p>
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/gosse-nahounou/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/gosse123" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <div class="home-btns">
+            <a href="#contact" class="btn btn-solid">Me contacter</a>
+            <a href="CV.pdf" class="btn" download>Télécharger mon CV</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     === SERVICES ===
+     ============================================ -->
+<section class="services" id="services">
+    <h2 class="section-title reveal">Mes <span>Services</span></h2>
+    <p class="section-subtitle reveal">
+        Ce que je peux construire pour vous, de l'idée au déploiement.
+    </p>
+
+    <div class="services-grid">
+        <div class="service-card reveal">
+            <i class='bx bx-code-alt'></i>
+            <h3>Développement Web</h3>
+            <p>Sites et applications web réactifs, du frontend (Vue.js, React) au backend, pensés pour la performance et la clarté.</p>
+        </div>
+
+        <div class="service-card reveal">
+            <i class='bx bx-server'></i>
+            <h3>Backend & API (Rust/Axum)</h3>
+            <p>APIs robustes et sécurisées avec Rust, Axum, PostgreSQL — authentification, sessions et gestion d'erreurs propres.</p>
+        </div>
+
+        <div class="service-card reveal">
+            <i class='bx bx-desktop'></i>
+            <h3>Applications Desktop</h3>
+            <p>Applications multiplateformes avec Tauri, communiquant en réseau via QUIC pour des transferts rapides et fiables.</p>
+        </div>
+
+        <div class="service-card reveal">
+            <i class='bx bx-cog'></i>
+            <h3>Automatisation & Scripts</h3>
+            <p>Scripts et outils sur mesure pour automatiser des tâches répétitives et optimiser vos flux de travail.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     === SKILLS ===
+     ============================================ -->
+<section class="skills" id="skills">
+    <h2 class="section-title reveal">Mes <span>Compétences</span></h2>
+    <p class="section-subtitle reveal">
+        Les langages, frameworks et outils que j'utilise au quotidien.
+    </p>
+
+    <div class="skills-category reveal">
+        <h3>Langages</h3>
+        <div class="badges">
+            <span class="badge"><i class="fa-solid fa-gear"></i>Rust</span>
+            <span class="badge"><i class="fa-brands fa-square-js"></i>JavaScript / TypeScript</span>
+            <span class="badge"><i class="fa-brands fa-python"></i>Python</span>
+            <span class="badge"><i class="fa-brands fa-java"></i>Java</span>
+        </div>
+    </div>
+
+    <div class="skills-category reveal">
+        <h3>Frameworks & Bibliothèques</h3>
+        <div class="badges">
+            <span class="badge"><i class="fa-solid fa-layer-group"></i>Axum</span>
+            <span class="badge"><i class="fa-brands fa-vuejs"></i>Vue.js</span>
+            <span class="badge"><i class="fa-brands fa-react"></i>React</span>
+            <span class="badge"><i class="fa-solid fa-window-restore"></i>Tauri</span>
+        </div>
+    </div>
+
+    <div class="skills-category reveal">
+        <h3>Outils & Infrastructure</h3>
+        <div class="badges">
+            <span class="badge"><i class="fa-solid fa-database"></i>PostgreSQL</span>
+            <span class="badge"><i class="fa-brands fa-docker"></i>Docker</span>
+            <span class="badge"><i class="fa-brands fa-git-alt"></i>Git</span>
+            <span class="badge"><i class="fa-brands fa-linux"></i>Neovim / Linux</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     === EDUCATION ===
+     ============================================ -->
+<section class="education" id="education">
+    <h2 class="section-title reveal">Mon <span>Parcours</span></h2>
+    <p class="section-subtitle reveal">Ma formation académique.</p>
+
+    <div class="timeline">
+        <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+                <span class="timeline-date">2025 — Aujourd'hui</span>
+                <h3>Licence Mathématiques et Informatique</h3>
+                <h4>Spécialité Modélisation et Calcul Scientifique</h4>
+                <p>Université Virtuelle du Burkina Faso (UVBF), Ouagadougou. Formation axée sur les fondements mathématiques, l'algorithmique et la programmation appliquée à la modélisation scientifique.</p>
+                <div class="timeline-tags">
+                    <span>Mathématiques</span>
+                    <span>Algorithmique</span>
+                    <span>Calcul scientifique</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     === EXPERIENCE ===
+     ============================================ -->
+<section class="experience" id="experience">
+    <h2 class="section-title reveal">Mon <span>Expérience</span></h2>
+    <p class="section-subtitle reveal">Projets et réalisations concrètes.</p>
+
+    <div class="timeline">
+        <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+                <span class="timeline-date">En cours</span>
+                <h3>Toolé — Transfert de fichiers P2P</h3>
+                <h4>Projet personnel</h4>
+                <p>Application desktop de transfert de fichiers pair-à-pair, avec interface Tauri, protocole réseau QUIC (crate quinn) et gestion concurrente des transferts en Rust.</p>
+                <div class="timeline-tags">
+                    <span>Rust</span>
+                    <span>Tauri</span>
+                    <span>QUIC</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+                <span class="timeline-date">Projet tutoré</span>
+                <h3>Détection main / visage</h3>
+                <h4>Module 1TCC1600 — Encadrant : M. Cheik Amed Traoré</h4>
+                <p>Application de l'algèbre matricielle à la détection de mains et de visages avec Python, OpenCV et MediaPipe. Rapport académique de 25 pages livré en PDF et Word.</p>
+                <div class="timeline-tags">
+                    <span>Python</span>
+                    <span>OpenCV</span>
+                    <span>MediaPipe</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+                <span class="timeline-date">Projet tutoré</span>
+                <h3>Application météo Ouagadougou</h3>
+                <h4>Analyse et prévision climatique</h4>
+                <p>Application web d'analyse météo avec FastAPI et Vue.js 3, intégrant régressions, moyennes mobiles et analyse de saisonnalité sur un jeu de données climatiques.</p>
+                <div class="timeline-tags">
+                    <span>FastAPI</span>
+                    <span>Vue.js</span>
+                    <span>Pandas</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     === CONTACT ===
+     ============================================ -->
+<section class="contact" id="contact">
+    <h2 class="section-title reveal">Me <span>Contacter</span></h2>
+    <p class="section-subtitle reveal">
+        Une idée de projet, une offre de stage ou simplement envie d'échanger ? Écrivez-moi.
+    </p>
+
+    <div class="contact-wrapper">
+        <div class="contact-info reveal">
+            <h3>Discutons de votre projet</h3>
+            <p>
+                Je suis actuellement à la recherche d'un stage en développement logiciel.
+                N'hésitez pas à me contacter pour toute opportunité, collaboration ou simple question.
+            </p>
+
+            <div class="contact-detail">
+                <i class='bx bx-envelope'></i>
+                <div>
+                    <span>Email</span>
+                    <p>contact@gossenahounou.dev</p>
+                </div>
+            </div>
+
+            <div class="contact-detail">
+                <i class='bx bx-map'></i>
+                <div>
+                    <span>Localisation</span>
+                    <p>Ouagadougou, Burkina Faso</p>
+                </div>
+            </div>
+
+            <div class="contact-detail">
+                <i class='bx bxl-github'></i>
+                <div>
+                    <span>GitHub</span>
+                    <p>github.com/gosse123</p>
+                </div>
+            </div>
+
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/gosse-nahounou/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/gosse123" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                    <span class="error-msg"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Adresse email</label>
+                    <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
+                    <span class="error-msg"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="subject">Sujet</label>
+                    <input type="text" id="subject" name="subject" placeholder="Objet de votre message" required>
+                    <span class="error-msg"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Décrivez votre projet ou votre demande..." required></textarea>
+                    <span class="error-msg"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-solid" id="submit-btn">
+                <span class="spinner"></span>
+                <span class="btn-label">Envoyer le message</span>
+            </button>
+
+            <div class="form-status" id="form-status"></div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="social-icons footer-social">
+        <a href="https://www.linkedin.com/in/gosse-nahounou/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/gosse123" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+    <p>&copy; <span id="year"></span> <span>Gosse Nahounou</span>. Tous droits réservés.</p>
+</footer>
+
+<div class="back-to-top" id="back-to-top" aria-label="Retour en haut">
+    <i class='bx bx-up-arrow-alt'></i>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
