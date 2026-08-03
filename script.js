@@ -6,18 +6,30 @@ const root = document.documentElement;
 
 function applyTheme(theme){
     root.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
+}
+
+function systemPrefersLight(){
+    return window.matchMedia('(prefers-color-scheme: light)').matches;
 }
 
 (function initTheme(){
     const saved = localStorage.getItem('portfolio-theme');
-    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    applyTheme(saved || (prefersLight ? 'light' : 'dark'));
+    applyTheme(saved || (systemPrefersLight() ? 'light' : 'dark'));
 })();
+
+// Tant que l'utilisateur n'a pas cliqué sur le bouton (donc pas de préférence
+// enregistrée), le site suit les changements de thème du système en direct.
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if(!localStorage.getItem('portfolio-theme')){
+        applyTheme(e.matches ? 'light' : 'dark');
+    }
+});
 
 themeToggle.addEventListener('click', () => {
     const current = root.getAttribute('data-theme');
-    applyTheme(current === 'light' ? 'dark' : 'light');
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    localStorage.setItem('portfolio-theme', next);
 });
 
 /* ============================================
@@ -137,104 +149,3 @@ backToTop.addEventListener('click', () => {
    ANNÉE DANS LE FOOTER
    ============================================ */
 document.getElementById('year').textContent = new Date().getFullYear();
-
-/* ============================================
-   FORMULAIRE DE CONTACT (validation + envoi)
-   ============================================ */
-const form = document.getElementById('contact-form');
-const submitBtn = document.getElementById('submit-btn');
-const formStatus = document.getElementById('form-status');
-
-/*
-  Le formulaire envoie les données à Web3Forms (https://web3forms.com), qui se
-  charge de transformer la soumission en email envoyé à l'adresse liée à la
-  clé "access_key" (définie dans le champ caché du formulaire, index.html).
-  Le champ caché "botcheck" est un piège à robots fourni par Web3Forms :
-  s'il est coché, la soumission est silencieusement ignorée côté serveur.
-*/
-const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
-
-const validators = {
-    name: (value) => value.trim().length >= 2 ? '' : 'Merci d\'indiquer votre nom complet.',
-    email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? '' : 'Adresse email invalide.',
-    subject: (value) => value.trim().length >= 3 ? '' : 'Le sujet doit contenir au moins 3 caractères.',
-    message: (value) => value.trim().length >= 10 ? '' : 'Votre message doit contenir au moins 10 caractères.'
-};
-
-function validateField(field){
-    const formGroup = field.closest('.form-group');
-    const errorEl = formGroup.querySelector('.error-msg');
-    const errorMessage = validators[field.name](field.value);
-
-    if(errorMessage){
-        formGroup.classList.add('invalid');
-        errorEl.textContent = errorMessage;
-        return false;
-    } else {
-        formGroup.classList.remove('invalid');
-        errorEl.textContent = '';
-        return true;
-    }
-}
-
-['name', 'email', 'subject', 'message'].forEach(fieldName => {
-    const field = form.elements[fieldName];
-    field.addEventListener('blur', () => validateField(field));
-    field.addEventListener('input', () => {
-        if(field.closest('.form-group').classList.contains('invalid')){
-            validateField(field);
-        }
-    });
-});
-
-function showStatus(message, type){
-    formStatus.textContent = message;
-    formStatus.className = `form-status ${type}`;
-}
-
-form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const fields = ['name', 'email', 'subject', 'message'].map(name => form.elements[name]);
-    const allValid = fields.map(validateField).every(Boolean);
-
-    if(!allValid){
-        showStatus('Merci de corriger les champs indiqués avant d\'envoyer.', 'error');
-        return;
-    }
-
-    submitBtn.classList.add('loading');
-    submitBtn.disabled = true;
-    formStatus.className = 'form-status';
-
-    const payload = {
-        access_key: form.elements.access_key.value,
-        name: form.elements.name.value.trim(),
-        email: form.elements.email.value.trim(),
-        subject: form.elements.subject.value.trim(),
-        message: form.elements.message.value.trim(),
-        botcheck: form.elements.botcheck.checked
-    };
-
-    try{
-        const response = await fetch(FORM_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-
-        const result = await response.json();
-
-        if(!response.ok || !result.success){
-            throw new Error(result.message || 'Erreur d\'envoi');
-        }
-
-        showStatus('Message envoyé avec succès ! Je vous répondrai rapidement.', 'success');
-        form.reset();
-    } catch(error){
-        showStatus('Une erreur est survenue. Réessayez ou écrivez-moi directement par email.', 'error');
-    } finally{
-        submitBtn.classList.remove('loading');
-        submitBtn.disabled = false;
-    }
-});

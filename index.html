@@ -178,7 +178,7 @@
             <span class="timeline-dot"></span>
             <div class="timeline-content">
                 <span class="timeline-date">En cours</span>
-                <h3>Toolé — Transfert de fichiers P2P</h3>
+                <h3><a class="link-project" href="https://github.com/TOS-team/Toole" target="_blank" rel="noopener">Toolé — Transfert de fichiers P2P<i class='bx bx-link-external'></i></a></h3>
                 <h4>Projet personnel</h4>
                 <p>Application desktop de transfert de fichiers pair-à-pair, avec interface Tauri, protocole réseau QUIC (crate quinn) et gestion concurrente des transferts en Rust.</p>
                 <div class="timeline-tags">
@@ -193,7 +193,7 @@
             <span class="timeline-dot"></span>
             <div class="timeline-content">
                 <span class="timeline-date">Projet tutoré</span>
-                <h3>Détection main / visage</h3>
+                <h3><a class="link-project" href="https://github.com/gosse123/object-detector" target="_blank" rel="noopener">Détection main / visage<i class='bx bx-link-external'></i></a></h3>
                 <h4>Module 1TCC1600 — Encadrant : M. Cheik Amed Traoré</h4>
                 <p>Application de l'algèbre matricielle à la détection de mains et de visages avec Python, OpenCV et MediaPipe. Rapport académique de 25 pages livré en PDF et Word.</p>
                 <div class="timeline-tags">
@@ -208,13 +208,42 @@
             <span class="timeline-dot"></span>
             <div class="timeline-content">
                 <span class="timeline-date">Projet tutoré</span>
-                <h3>Application météo Ouagadougou</h3>
+                <h3><a class="link-project" href="https://github.com/gosse123/meteo-predic-app" target="_blank" rel="noopener">Application météo Ouagadougou<i class='bx bx-link-external'></i></a></h3>
                 <h4>Analyse et prévision climatique</h4>
                 <p>Application web d'analyse météo avec FastAPI et Vue.js 3, intégrant régressions, moyennes mobiles et analyse de saisonnalité sur un jeu de données climatiques.</p>
                 <div class="timeline-tags">
                     <span>FastAPI</span>
                     <span>Vue.js</span>
                     <span>Pandas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+                <span class="timeline-date">Projet personnel</span>
+                <h3><a class="link-project" href="https://github.com/gosse123/netflex-backend-" target="_blank" rel="noopener">Clone du Backend de Netflix<i class='bx bx-link-external'></i></a></h3>
+                <h4>Mise en œuvre d'un backend solide et performant</h4>
+                <p>Backend performant capable de gérer des milliers de requêtes, fait avec Rust et le framework Axum.</p>
+                <div class="timeline-tags">
+                    <span>Rust</span>
+                    <span>Axum</span>
+                    <span>Tmdb-Api</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+                <span class="timeline-date">Projet personnel</span>
+                <h3><a class="link-project" href="https://github.com/gosse123/swiftmail" target="_blank" rel="noopener">swiftmail<i class='bx bx-link-external'></i></a></h3>
+                <h4>Outil pour envoyer simplement des emails avec Axum</h4>
+                <p>Envoi d'emails simple et robuste via SMTP, avec une API minimale.</p>
+                <div class="timeline-tags">
+                    <span>Rust</span>
+                    <span>Tokio</span>
                 </div>
             </div>
         </div>
@@ -227,24 +256,24 @@
 <section class="contact" id="contact">
     <h2 class="section-title reveal">Me <span>Contacter</span></h2>
     <p class="section-subtitle reveal">
-        Une idée de projet, une offre de stage ou simplement envie d'échanger ? Écrivez-moi.
+        Une idée de projet, une offre de stage ou simplement envie d'échanger ? Écrivez-moi directement par email.
     </p>
 
-    <div class="contact-wrapper">
+    <div class="contact-wrapper contact-wrapper--centered">
         <div class="contact-info reveal">
             <h3>Discutons de votre projet</h3>
             <p>
-                Je suis actuellement à la recherche d'un stage en développement logiciel.
-                N'hésitez pas à me contacter pour toute opportunité, collaboration ou simple question.
+                Apprendre | Partager | Construire.
             </p>
 
-            <div class="contact-detail">
-                <i class='bx bx-envelope'></i>
-                <div>
-                    <span>Email</span>
-                    <p>gossenahounou@gmail.com</p>
-                </div>
-            </div>
+            <a href="mailto:gossenahounou@gmail.com" class="mail-cta reveal">
+                <span class="mail-cta-icon"><i class='bx bx-envelope'></i></span>
+                <span class="mail-cta-text">
+                    <span class="mail-cta-label">Envoyez-moi un email</span>
+                    <span class="mail-cta-address">gossenahounou@gmail.com</span>
+                </span>
+                <span class="mail-cta-arrow"><i class='bx bx-right-arrow-alt'></i></span>
+            </a>
 
             <div class="contact-detail">
                 <i class='bx bx-map'></i>
@@ -268,49 +297,6 @@
                 <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
             </div>
         </div>
-
-        <form class="contact-form reveal" action="https://api.web3forms.com/submit" method="POST" id="contact-form" novalidate>
-            <input type="hidden" name="access_key" value="d6a9d3ef-59f9-476e-95ad-856c87e823da">
-            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="name">Nom complet</label>
-                    <input type="text" id="name" name="name" placeholder="Votre nom" required>
-                    <span class="error-msg"></span>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="email">Adresse email</label>
-                    <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
-                    <span class="error-msg"></span>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="subject">Sujet</label>
-                    <input type="text" id="subject" name="subject" placeholder="Objet de votre message" required>
-                    <span class="error-msg"></span>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" placeholder="Décrivez votre projet ou votre demande..." required></textarea>
-                    <span class="error-msg"></span>
-                </div>
-            </div>
-
-            <button type="submit" class="btn btn-solid" id="submit-btn">
-                <span class="spinner"></span>
-                <span class="btn-label">Envoyer le message</span>
-            </button>
-
-            <div class="form-status" id="form-status"></div>
-        </form>
     </div>
 </section>
 
