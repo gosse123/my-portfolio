@@ -1,0 +1,128 @@
+/* =====================================================
+   tokens.css — variables de couleur et de thème
+   Mode clair par défaut. Mode sombre :
+   - automatique via prefers-color-scheme (aucun JS requis) ;
+   - manuel via l'attribut data-theme sur <html> (js/theme.js),
+     qui prend le dessus tant qu'il est présent.
+   Toute couleur du site passe par une variable ci-dessous,
+   sauf exceptions documentées dans docs/02-palette.md.
+   ===================================================== */
+:root {
+  color-scheme: light dark;
+
+  /* --- palette claire --- */
+  --bg: #F3EFE6;            /* fond de page */
+  --ink: #0F1512;           /* texte, sections sombres, boutons principaux */
+  --muted: #5B635D;         /* texte secondaire */
+  --accent: #17C07A;        /* vert vif (section contact, rond, graphe) */
+  --accent-deep: #0C8A57;   /* mots en italique et accents sur fond clair */
+  --accent-hi: #1FD488;     /* survol du bouton vert */
+  --accent-ink: #06150D;    /* texte posé sur le vert */
+  --sun: #F6C21B;           /* jaune : icône soleil du bascule de thème */
+  --line: rgba(15, 21, 18, .14);
+  --surface: #F8F5EE;       /* carte « À propos » */
+  --surface-2: #FFFFFF;     /* puces du bandeau, médaillons */
+  --glass: rgba(243, 239, 230, .8); /* logo, navigation, bouton flottant */
+  --shadow: rgba(15, 21, 18, .35);
+  --shadow-deep: rgba(15, 21, 18, .45);
+  --shadow-tag: rgba(15, 21, 18, .6);
+
+  /* nuances locales (suivent le thème) */
+  --hair: rgba(15, 21, 18, .10);        /* bordure des cartes projet */
+  --hair-soft: rgba(15, 21, 18, .08);   /* bordure des puces */
+  --hair-faint: rgba(15, 21, 18, .06);  /* bordure de la carte « À propos » */
+  --hover-soft: rgba(15, 21, 18, .06);  /* survol discret */
+  --veil: rgba(255, 255, 255, .35);     /* fond du bandeau */
+
+  /* encres fixes : bloc vert, étiquette de nom, carte du fond de pile.
+     Ne JAMAIS remplacer par --ink/--bg qui s'inversent. */
+  --fixed-ink: #0F1512;
+  --fixed-cream: #F3EFE6;
+  --on-accent: #06150D;
+  --on-accent-mono: rgba(6, 21, 13, .75);
+  --on-accent-7: rgba(6, 21, 13, .07);
+  --on-accent-12: rgba(6, 21, 13, .12);
+  --on-accent-16: rgba(6, 21, 13, .16);
+  --on-accent-45: rgba(6, 21, 13, .45);
+
+  /* blocs .dark (activité, pied de page) : toujours sombres */
+  --dark-bg: #0F1512;
+  --dark-fg: #F3EFE6;
+  --dark-line: rgba(243, 239, 230, .18);
+  --dark-soft: rgba(243, 239, 230, .08);
+  --dark-veil: rgba(243, 239, 230, .045);
+  --dark-mono: rgba(243, 239, 230, .6);
+  --dark-mono-2: rgba(243, 239, 230, .55);
+  --dark-mono-3: rgba(243, 239, 230, .65);
+  --dark-text: rgba(243, 239, 230, .75);
+  --dark-cell: rgba(243, 239, 230, .09); /* cases de niveau 0 du graphe */
+  --dark-shadow: rgba(0, 0, 0, .6);
+
+  /* graphe de contributions (valeurs inchangées) */
+  --gh-1: #0E5C3D;
+  --gh-2: #0F8A5B;
+  --gh-3: #17C07A;
+  --gh-4: #6BF2B0;
+
+  --cursor: #fff; /* point de curseur (mix-blend-mode: difference) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* polices, mesures, courbe commune */
+  --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --pad: clamp(20px, 4.2vw, 64px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* --- mode sombre automatique (navigateur/système) --- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0B0F0D;
+    --ink: #F1EDE4;
+    --muted: #9AA39C;
+    --accent-deep: #3DDC97;
+    --line: rgba(241, 237, 228, .16);
+    --surface: #151C18;
+    --surface-2: #1B2420;
+    --glass: rgba(11, 15, 13, .78);
+    --shadow: rgba(0, 0, 0, .6);
+    --shadow-deep: rgba(0, 0, 0, .65);
+    --shadow-tag: rgba(0, 0, 0, .6);
+    --hair: rgba(241, 237, 228, .12);
+    --hair-soft: rgba(241, 237, 228, .10);
+    --hair-faint: rgba(241, 237, 228, .08);
+    --hover-soft: rgba(241, 237, 228, .08);
+    --veil: rgba(255, 255, 255, .04);
+    --dark-bg: #131A16;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* --- mode sombre manuel (bascule, data-theme sur <html>) --- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0F0D;
+  --ink: #F1EDE4;
+  --muted: #9AA39C;
+  --accent-deep: #3DDC97;
+  --line: rgba(241, 237, 228, .16);
+  --surface: #151C18;
+  --surface-2: #1B2420;
+  --glass: rgba(11, 15, 13, .78);
+  --shadow: rgba(0, 0, 0, .6);
+  --shadow-deep: rgba(0, 0, 0, .65);
+  --shadow-tag: rgba(0, 0, 0, .6);
+  --hair: rgba(241, 237, 228, .12);
+  --hair-soft: rgba(241, 237, 228, .10);
+  --hair-faint: rgba(241, 237, 228, .08);
+  --hover-soft: rgba(241, 237, 228, .08);
+  --veil: rgba(255, 255, 255, .04);
+  --dark-bg: #131A16;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- mode clair forcé (bascule) --- */
+:root[data-theme="light"] { color-scheme: light; }

@@ -1,0 +1,125 @@
+/* =====================================================
+   deck.css — hero + pile de projets (carrousel à glisser).
+   Le glissement est piloté par les variables du .deck
+   (--dx, --drot, --dop) mises à jour par js/deck.js.
+   ===================================================== */
+.hero {
+  min-height: 100svh;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(32px, 5vw, 80px);
+  padding: clamp(110px, 15vh, 160px) var(--pad) clamp(48px, 8vh, 90px);
+}
+.hero-copy .mono { margin-bottom: 26px; }
+h1 {
+  font-size: clamp(2.7rem, 6.2vw, 5.6rem);
+  line-height: .98; letter-spacing: -.05em; font-weight: 700;
+  text-wrap: balance;
+}
+h1 em { color: var(--accent-deep); font-size: 1.1em; line-height: .9; }
+h1 .stop { color: var(--accent-deep); }
+.pills { display: flex; flex-wrap: wrap; gap: 12px; margin: 38px 0 34px; }
+.pills span {
+  padding: 13px 22px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font-size: 1.02rem;
+}
+.pills b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.hero-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+/* --- pile de projets --- */
+.deck-wrap { max-width: 640px; width: 100%; margin-left: auto; }
+.deck {
+  --dx: 0px;      /* écart horizontal du doigt (js) */
+  --drot: 0deg;   /* rotation de la carte de devant (js) */
+  --dop: 1;       /* opacité de la carte de devant (js) */
+  position: relative; aspect-ratio: 1 / .93; outline-offset: 12px; touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
+}
+.deck.is-dragging .proj-card { transition: none; }
+.proj-card {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; gap: 18px;
+  padding: clamp(24px, 3.2vw, 42px);
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: clamp(26px, 3vw, 40px);
+  box-shadow: 0 40px 80px -40px var(--shadow-deep);
+  transition: transform .7s var(--ease), opacity .5s, background .5s;
+  transform-origin: 50% 0;
+}
+.proj-card > * { transition: opacity .4s var(--ease); }
+.proj-card[data-pos="0"] {
+  z-index: 5;
+  transform: translateX(var(--dx)) rotate(var(--drot));
+  opacity: var(--dop);
+}
+.proj-card[data-pos="1"] { z-index: 4; transform: translateY(-20px) scale(.955) rotate(1.4deg); background: var(--accent); color: var(--fixed-ink); }
+.proj-card[data-pos="2"] { z-index: 3; transform: translateY(-40px) scale(.91) rotate(-1.4deg); background: var(--fixed-ink); color: var(--fixed-cream); }
+.proj-card[data-pos="3"], .proj-card[data-pos="4"] { z-index: 1; opacity: 0; transform: translateY(-46px) scale(.86); pointer-events: none; }
+.proj-card[data-pos="1"] > *, .proj-card[data-pos="2"] > * { opacity: 0; }
+.proj-card.is-exiting { z-index: 6; }
+.proj-card.no-anim { transition: none !important; }
+.proj-card h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1; letter-spacing: -.045em; font-weight: 700;
+  max-width: 13ch;
+  text-wrap: balance;
+}
+.proj-card h2 em { font-size: 1.12em; color: var(--accent-deep); }
+.proj-card .desc { color: var(--muted); max-width: 44ch; font-size: 1rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li {
+  padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.deck-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; padding: 0 clamp(20px, 6vw, 70px); }
+
+/* --- visuel du projet (capture ou repli décoratif) --- */
+.shot {
+  flex: 1 1 auto;
+  min-height: 76px;
+  max-height: 240px;
+  position: relative;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* visuels SVG dessinés à la main (remplaçables par de
+   vraies captures — voir docs/07-visuels.md) */
+.shot svg { width: 100%; height: 100%; display: block; }
+.shot .ln { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.shot .dim { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .3; }
+.shot .ac { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.shot .af { fill: var(--accent); }
+.shot .soft { fill: currentColor; opacity: .08; }
+.shot .dim-c { fill: currentColor; opacity: .3; }
+.shot .ln-c { fill: none; stroke: currentColor; stroke-width: 2.5; opacity: .8; }
+/* aucun fichier : motif + numéro du projet, jamais un trou */
+.shot.is-empty {
+  display: grid; place-items: center;
+  background-image: repeating-linear-gradient(-45deg, transparent 0 12px, var(--hover-soft) 12px 13px);
+}
+.shot.is-empty::after {
+  content: attr(data-n);
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  color: var(--accent-deep);
+}
+
+/* --- indicateur « Glisser » --- */
+.drag-hint {
+  position: absolute; left: 50%; top: 50%; z-index: 7;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  padding: 11px 20px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-family: var(--mono); font-size: .72rem; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  box-shadow: 0 14px 30px -14px var(--shadow-deep);
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.drag-hint.is-gone { opacity: 0; transform: translate(-50%, -40%) scale(.92); visibility: hidden; }

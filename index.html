@@ -1,318 +1,403 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gosse Nahounou | Développeur Web & Logiciel</title>
-<meta name="description" content="Portfolio de Gosse Nahounou, étudiant en Mathématiques et Informatique à l'UVBF, développeur Rust / Web / Backend basé à Ouagadougou.">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gosse Nahounou | Développeur Rust, Web & Backend</title>
+  <meta name="description" content="Portfolio de Gosse Nahounou, étudiant en Mathématiques et Informatique à l'UVBF, développeur Rust / Web / Backend basé à Ouagadougou.">
+  <meta property="og:title" content="Gosse Nahounou | Développeur Rust, Web & Backend">
+  <meta property="og:description" content="Backends Rust, applications desktop et web. Étudiant en Mathématiques et Informatique, basé à Ouagadougou.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0F0D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F1512'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%2317C07A' font-family='Georgia' font-weight='700'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/buttons.css">
+  <link rel="stylesheet" href="css/deck.css">
+  <link rel="stylesheet" href="css/marquee.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/activity.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
-<header>
-    <a href="#home" class="logo">Gosse<span>.</span></a>
-
-    <div class="nav-wrapper">
-        <nav id="navbar">
-            <a href="#home" class="active" data-section="home">Home</a>
-            <a href="#services" data-section="services">Services</a>
-            <a href="#skills" data-section="skills">Skills</a>
-            <a href="#education" data-section="education">Education</a>
-            <a href="#experience" data-section="experience">Experience</a>
-            <a href="#contact" data-section="contact">Contact</a>
-        </nav>
-
-        <button class="theme-toggle" id="theme-toggle" aria-label="Changer de thème">
-            <i class='bx bx-moon'></i>
-            <i class='bx bx-sun'></i>
-        </button>
-
-        <i class='bx bx-menu' id="menu-icon"></i>
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Gosse, retour en haut">Gosse<span>.</span></a>
+    <nav class="pill-nav" aria-label="Navigation principale">
+      <a href="#projets" class="is-active">Projets</a>
+      <a href="#apropos">À propos</a>
+      <a href="#activite">Activité</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Passer en mode sombre">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="nav-cv" href="CV.pdf" target="_blank" rel="noopener">CV</a>
     </div>
-</header>
+  </header>
 
-<!-- ============================================
-     HOME
-     ============================================ -->
-<section class="home" id="home">
-    <div class="home-img">
-        <img src="gosse-amur.png" alt="Photo de Gosse Nahounou">
-    </div>
-    <div class="home-content">
-        <span class="eyebrow">Bienvenue sur mon portfolio</span>
-        <h1>Salut, moi c'est <span>Gosse</span></h1>
-        <h3 class="typing-text">Je suis <span id="typed-text"></span></h3>
-        <p>
-            Étudiant en Mathématiques et Informatique (spécialité Modélisation et Calcul Scientifique)
-            à l'Université Virtuelle du Burkina Faso, je conçois des applications performantes en
-            Rust, TypeScript et Python. Passionné par les systèmes réseau et les architectures backend,
-            je transforme des idées en produits concrets — comme Toolé, mon application de transfert
-            de fichiers pair-à-pair.
-        </p>
-        <div class="social-icons">
-            <a href="https://www.linkedin.com/in/gosse-nahounou/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/gosse123" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+  <a class="fab" href="mailto:gossenahounou@gmail.com" aria-label="Écrire un email à Gosse">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+  </a>
+
+  <main id="top">
+
+    <!-- ============ HERO + PROJETS ============ -->
+    <section class="hero" id="projets">
+      <div class="hero-copy">
+        <p class="mono reveal">Étudiant en Mathématiques &amp; Informatique · Ouagadougou, Burkina Faso</p>
+        <h1 class="reveal">Je construis des <em>backends</em> rapides et des <em>applications</em> qui durent<span class="stop">.</span></h1>
+        <div class="pills reveal">
+          <span><b>5</b> projets</span>
+          <span><b>Rust</b> au quotidien</span>
+          <span><b>Stage</b> recherché</span>
         </div>
-        <div class="home-btns">
-            <a href="#contact" class="btn btn-solid">Me contacter</a>
-            <a href="CV.pdf" class="btn" download>Télécharger mon CV</a>
+        <div class="hero-cta reveal">
+          <a class="btn-dark" href="#contact">Démarrer un échange
+            <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+          </a>
+          <a class="btn-round" href="https://github.com/gosse123" target="_blank" rel="noopener" aria-label="Profil GitHub de gosse123">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
         </div>
-    </div>
-</section>
+      </div>
 
-<!-- ============================================
-     === SERVICES ===
-     ============================================ -->
-<section class="services" id="services">
-    <h2 class="section-title reveal">Mes <span>Services</span></h2>
-    <p class="section-subtitle reveal">
-        Ce que je peux construire pour vous, de l'idée au déploiement.
-    </p>
+      <div class="deck-wrap reveal">
+        <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="carrousel" aria-label="Mes projets">
 
-    <div class="services-grid">
-        <div class="service-card reveal">
-            <i class='bx bx-code-alt'></i>
-            <h3>Développement Web</h3>
-            <p>Sites et applications web réactifs, du frontend (Vue.js, React) au backend, pensés pour la performance et la clarté.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class='bx bx-server'></i>
-            <h3>Backend & API (Rust/Axum)</h3>
-            <p>APIs robustes et sécurisées avec Rust, Axum, PostgreSQL — authentification, sessions et gestion d'erreurs propres.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class='bx bx-desktop'></i>
-            <h3>Applications Desktop</h3>
-            <p>Applications multiplateformes avec Tauri, communiquant en réseau via QUIC pour des transferts rapides et fiables.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class='bx bx-cog'></i>
-            <h3>Automatisation & Scripts</h3>
-            <p>Scripts et outils sur mesure pour automatiser des tâches répétitives et optimiser vos flux de travail.</p>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     === SKILLS ===
-     ============================================ -->
-<section class="skills" id="skills">
-    <h2 class="section-title reveal">Mes <span>Compétences</span></h2>
-    <p class="section-subtitle reveal">
-        Les langages, frameworks et outils que j'utilise au quotidien.
-    </p>
-
-    <div class="skills-category reveal">
-        <h3>Langages</h3>
-        <div class="badges">
-            <span class="badge"><i class="fa-solid fa-gear"></i>Rust</span>
-            <span class="badge"><i class="fa-brands fa-square-js"></i>JavaScript / TypeScript</span>
-            <span class="badge"><i class="fa-brands fa-python"></i>Python</span>
-            <span class="badge"><i class="fa-brands fa-java"></i>Java</span>
-        </div>
-    </div>
-
-    <div class="skills-category reveal">
-        <h3>Frameworks & Bibliothèques</h3>
-        <div class="badges">
-            <span class="badge"><i class="fa-solid fa-layer-group"></i>Axum</span>
-            <span class="badge"><i class="fa-brands fa-vuejs"></i>Vue.js</span>
-            <span class="badge"><i class="fa-brands fa-react"></i>React</span>
-            <span class="badge"><i class="fa-solid fa-window-restore"></i>Tauri</span>
-        </div>
-    </div>
-
-    <div class="skills-category reveal">
-        <h3>Outils & Infrastructure</h3>
-        <div class="badges">
-            <span class="badge"><i class="fa-solid fa-database"></i>PostgreSQL</span>
-            <span class="badge"><i class="fa-brands fa-docker"></i>Docker</span>
-            <span class="badge"><i class="fa-brands fa-git-alt"></i>Git</span>
-            <span class="badge"><i class="fa-brands fa-linux"></i>Neovim / Linux</span>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     === EDUCATION ===
-     ============================================ -->
-<section class="education" id="education">
-    <h2 class="section-title reveal">Mon <span>Parcours</span></h2>
-    <p class="section-subtitle reveal">Ma formation académique.</p>
-
-    <div class="timeline">
-        <div class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-content">
-                <span class="timeline-date">2025 — Aujourd'hui</span>
-                <h3>Licence Mathématiques et Informatique</h3>
-                <h4>Spécialité Modélisation et Calcul Scientifique</h4>
-                <p>Université Virtuelle du Burkina Faso (UVBF), Ouagadougou. Formation axée sur les fondements mathématiques, l'algorithmique et la programmation appliquée à la modélisation scientifique.</p>
-                <div class="timeline-tags">
-                    <span>Mathématiques</span>
-                    <span>Algorithmique</span>
-                    <span>Calcul scientifique</span>
-                </div>
+          <article class="proj-card" data-pos="0">
+            <p class="mono">Projet 01 · En cours</p>
+            <h2>Toolé, transfert de fichiers <em>P2P</em></h2>
+            <p class="desc">Application desktop de transfert de fichiers pair-à-pair : interface Tauri, protocole réseau QUIC (crate quinn) et gestion concurrente des transferts en Rust.</p>
+            <ul class="tags"><li>Rust</li><li>Tauri</li><li>QUIC</li></ul>
+            <div class="shot" data-n="01" aria-hidden="true">
+              <svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet">
+                <rect class="soft" x="40" y="70" width="130" height="120" rx="18"/>
+                <rect class="ln" x="40" y="70" width="130" height="120" rx="18"/>
+                <rect class="soft" x="470" y="70" width="130" height="120" rx="18"/>
+                <rect class="ln" x="470" y="70" width="130" height="120" rx="18"/>
+                <path class="dim" d="M170 105 C 260 60, 380 60, 470 105"/>
+                <path class="dim" d="M170 155 C 260 200, 380 200, 470 155"/>
+                <path class="ac" d="M250 92 C 300 76, 340 76, 390 92"/>
+                <path class="ac" d="M390 92 l -14 -8 M390 92 l -6 13"/>
+                <circle class="af" cx="320" cy="84" r="7"/>
+                <circle class="dim-c" cx="270" cy="180" r="6"/>
+                <circle class="dim-c" cx="370" cy="180" r="6"/>
+                <path class="ln" d="M75 110 h60 M75 130 h44 M75 150 h52"/>
+                <path class="ln" d="M505 110 h60 M505 130 h44 M505 150 h52"/>
+              </svg>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     === EXPERIENCE ===
-     ============================================ -->
-<section class="experience" id="experience">
-    <h2 class="section-title reveal">Mon <span>Expérience</span></h2>
-    <p class="section-subtitle reveal">Projets et réalisations concrètes.</p>
-
-    <div class="timeline">
-        <div class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-content">
-                <span class="timeline-date">En cours</span>
-                <h3><a class="link-project" href="https://github.com/TOS-team/Toole" target="_blank" rel="noopener">Toolé — Transfert de fichiers P2P<i class='bx bx-link-external'></i></a></h3>
-                <h4>Projet personnel</h4>
-                <p>Application desktop de transfert de fichiers pair-à-pair, avec interface Tauri, protocole réseau QUIC (crate quinn) et gestion concurrente des transferts en Rust.</p>
-                <div class="timeline-tags">
-                    <span>Rust</span>
-                    <span>Tauri</span>
-                    <span>QUIC</span>
-                </div>
+            <div class="card-actions">
+              <a class="btn-line" href="https://github.com/TOS-team/Toole" target="_blank" rel="noopener">Voir le code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+              <a class="btn-accent" href="mailto:gossenahounou@gmail.com?subject=À%20propos%20de%20Tool%C3%A9">Discutons-en</a>
             </div>
-        </div>
+          </article>
 
-        <div class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-content">
-                <span class="timeline-date">Projet tutoré</span>
-                <h3><a class="link-project" href="https://github.com/gosse123/object-detector" target="_blank" rel="noopener">Détection main / visage<i class='bx bx-link-external'></i></a></h3>
-                <h4>Module 1TCC1600 — Encadrant : M. Cheik Amed Traoré</h4>
-                <p>Application de l'algèbre matricielle à la détection de mains et de visages avec Python, OpenCV et MediaPipe. Rapport académique de 25 pages livré en PDF et Word.</p>
-                <div class="timeline-tags">
-                    <span>Python</span>
-                    <span>OpenCV</span>
-                    <span>MediaPipe</span>
-                </div>
+          <article class="proj-card" data-pos="1">
+            <p class="mono">Projet 02 · Projet tutoré</p>
+            <h2>Détection <em>main</em> et visage</h2>
+            <p class="desc">Application de l'algèbre matricielle à la détection de mains et de visages avec Python, OpenCV et MediaPipe. Rapport académique de 25 pages livré en PDF et Word.</p>
+            <ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul>
+            <div class="shot" data-n="02" aria-hidden="true">
+              <svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet">
+                <path class="ln" d="M60 60 v-20 h20 M580 60 v-20 h-20 M60 200 v20 h20 M580 200 v20 h-20"/>
+                <circle class="ln" cx="320" cy="130" r="62"/>
+                <path class="dim" d="M282 118 l38 -26 l38 26 M282 146 l38 26 l38 -26 M320 68 v124"/>
+                <circle class="af" cx="282" cy="118" r="5"/>
+                <circle class="af" cx="358" cy="118" r="5"/>
+                <circle class="af" cx="320" cy="68" r="5"/>
+                <circle class="af" cx="282" cy="146" r="5"/>
+                <circle class="af" cx="358" cy="146" r="5"/>
+                <circle class="af" cx="320" cy="192" r="5"/>
+                <path class="ac" d="M170 210 c 10 -40 6 -70 20 -96 c 6 -12 22 -10 24 4 c 2 12 -2 30 -2 30 M212 148 c 4 -18 8 -44 22 -44 c 12 0 12 16 8 34 M242 138 c 6 -16 12 -38 26 -34 c 12 4 8 22 2 36"/>
+              </svg>
             </div>
-        </div>
-
-        <div class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-content">
-                <span class="timeline-date">Projet tutoré</span>
-                <h3><a class="link-project" href="https://github.com/gosse123/meteo-predic-app" target="_blank" rel="noopener">Application météo Ouagadougou<i class='bx bx-link-external'></i></a></h3>
-                <h4>Analyse et prévision climatique</h4>
-                <p>Application web d'analyse météo avec FastAPI et Vue.js 3, intégrant régressions, moyennes mobiles et analyse de saisonnalité sur un jeu de données climatiques.</p>
-                <div class="timeline-tags">
-                    <span>FastAPI</span>
-                    <span>Vue.js</span>
-                    <span>Pandas</span>
-                </div>
+            <div class="card-actions">
+              <a class="btn-line" href="https://github.com/gosse123/object-detector" target="_blank" rel="noopener">Voir le code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+              <a class="btn-accent" href="mailto:gossenahounou@gmail.com?subject=À%20propos%20de%20la%20d%C3%A9tection%20main%20%2F%20visage">Discutons-en</a>
             </div>
-        </div>
+          </article>
 
-        <div class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-content">
-                <span class="timeline-date">Projet personnel</span>
-                <h3><a class="link-project" href="https://github.com/gosse123/netflex-backend-" target="_blank" rel="noopener">Clone du Backend de Netflix<i class='bx bx-link-external'></i></a></h3>
-                <h4>Mise en œuvre d'un backend solide et performant</h4>
-                <p>Backend performant capable de gérer des milliers de requêtes, fait avec Rust et le framework Axum.</p>
-                <div class="timeline-tags">
-                    <span>Rust</span>
-                    <span>Axum</span>
-                    <span>Tmdb-Api</span>
-                </div>
+          <article class="proj-card" data-pos="2">
+            <p class="mono">Projet 03 · Projet tutoré</p>
+            <h2>Météo <em>Ouagadougou</em></h2>
+            <p class="desc">Application web d'analyse météo avec FastAPI et Vue.js 3 : régressions, moyennes mobiles et analyse de saisonnalité sur un jeu de données climatiques.</p>
+            <ul class="tags"><li>FastAPI</li><li>Vue.js</li><li>Pandas</li></ul>
+            <div class="shot" data-n="03" aria-hidden="true">
+              <svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet">
+                <path class="dim" d="M60 210 H580 M60 210 V50"/>
+                <path class="ln" d="M60 170 C 140 150, 200 186, 270 160 S 420 120, 580 140"/>
+                <path class="ac" d="M60 190 C 150 176, 210 200, 300 184 S 460 158, 580 168"/>
+                <circle class="af" cx="270" cy="160" r="6"/>
+                <circle class="af" cx="460" cy="132" r="6"/>
+                <circle class="ln-c" cx="500" cy="76" r="26"/>
+                <path class="ac" d="M500 30 v-14 M500 136 v-14 M454 76 h-14 M560 76 h-14 M468 44 l-10 -10 M542 118 l-10 -10 M542 44 l10 -10 M468 118 l-10 10"/>
+                <path class="dim" d="M120 224 h40 M200 224 h40 M280 224 h40 M360 224 h40 M440 224 h40 M520 224 h40"/>
+              </svg>
             </div>
-        </div>
-
-        <div class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-content">
-                <span class="timeline-date">Projet personnel</span>
-                <h3><a class="link-project" href="https://github.com/gosse123/swiftmail" target="_blank" rel="noopener">swiftmail<i class='bx bx-link-external'></i></a></h3>
-                <h4>Outil pour envoyer simplement des emails avec Axum</h4>
-                <p>Envoi d'emails simple et robuste via SMTP, avec une API minimale.</p>
-                <div class="timeline-tags">
-                    <span>Rust</span>
-                    <span>Tokio</span>
-                </div>
+            <div class="card-actions">
+              <a class="btn-line" href="https://github.com/gosse123/meteo-predic-app" target="_blank" rel="noopener">Voir le code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+              <a class="btn-accent" href="mailto:gossenahounou@gmail.com?subject=À%20propos%20de%20l%27application%20m%C3%A9t%C3%A9o">Discutons-en</a>
             </div>
+          </article>
+
+          <article class="proj-card" data-pos="3">
+            <p class="mono">Projet 04 · Projet personnel</p>
+            <h2>Clone du <em>backend</em> de Netflix</h2>
+            <p class="desc">Backend performant en Rust avec Axum, pensé pour gérer des milliers de requêtes et alimenté par l'API TMDB.</p>
+            <ul class="tags"><li>Rust</li><li>Axum</li><li>TMDB API</li></ul>
+            <div class="shot" data-n="04" aria-hidden="true">
+              <svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet">
+                <rect class="soft" x="50" y="52" width="150" height="44" rx="12"/>
+                <rect class="ln" x="50" y="52" width="150" height="44" rx="12"/>
+                <rect class="soft" x="50" y="108" width="150" height="44" rx="12"/>
+                <rect class="ln" x="50" y="108" width="150" height="44" rx="12"/>
+                <rect class="soft" x="50" y="164" width="150" height="44" rx="12"/>
+                <rect class="ln" x="50" y="164" width="150" height="44" rx="12"/>
+                <path class="dim" d="M200 74 C 260 74, 260 130, 300 130 M200 130 H300 M200 186 C 260 186, 260 130, 300 130"/>
+                <path class="ac" d="M292 130 l -14 -8 M292 130 l -14 8"/>
+                <path class="ac" d="M320 90 l 40 40 l -40 40 l -40 -40 z"/>
+                <path class="dim" d="M400 74 C 450 74, 450 130, 490 130 M400 130 H490 M400 186 C 450 186, 450 130, 490 130"/>
+                <rect class="soft" x="490" y="52" width="100" height="44" rx="12"/>
+                <rect class="ln" x="490" y="52" width="100" height="44" rx="12"/>
+                <rect class="soft" x="490" y="108" width="100" height="44" rx="12"/>
+                <rect class="ln" x="490" y="108" width="100" height="44" rx="12"/>
+                <rect class="soft" x="490" y="164" width="100" height="44" rx="12"/>
+                <rect class="ln" x="490" y="164" width="100" height="44" rx="12"/>
+              </svg>
+            </div>
+            <div class="card-actions">
+              <a class="btn-line" href="https://github.com/gosse123/netflex-backend-" target="_blank" rel="noopener">Voir le code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+              <a class="btn-accent" href="mailto:gossenahounou@gmail.com?subject=À%20propos%20du%20backend%20Netflix">Discutons-en</a>
+            </div>
+          </article>
+
+          <article class="proj-card" data-pos="4">
+            <p class="mono">Projet 05 · Projet personnel</p>
+            <h2>swift<em>mail</em></h2>
+            <p class="desc">Envoi d'emails simple et robuste via SMTP en Rust, avec une API minimale.</p>
+            <ul class="tags"><li>Rust</li><li>Tokio</li><li>SMTP</li></ul>
+            <div class="shot" data-n="05" aria-hidden="true">
+              <svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet">
+                <path class="dim" d="M40 90 h120 M20 130 h140 M50 170 h110"/>
+                <rect class="soft" x="210" y="70" width="220" height="140" rx="16"/>
+                <rect class="ln" x="210" y="70" width="220" height="140" rx="16"/>
+                <path class="ln" d="M210 84 l110 84 l110 -84"/>
+                <path class="ac" d="M470 140 h110 M560 122 l 20 18 l -20 18"/>
+                <circle class="af" cx="500" cy="76" r="6"/>
+                <circle class="dim-c" cx="540" cy="56" r="5"/>
+                <circle class="dim-c" cx="580" cy="42" r="4"/>
+              </svg>
+            </div>
+            <div class="card-actions">
+              <a class="btn-line" href="https://github.com/gosse123/swiftmail" target="_blank" rel="noopener">Voir le code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+              <a class="btn-accent" href="mailto:gossenahounou@gmail.com?subject=À%20propos%20de%20swiftmail">Discutons-en</a>
+            </div>
+          </article>
+
+          <span class="drag-hint" id="drag-hint" aria-hidden="true">Glisser</span>
         </div>
-    </div>
-</section>
+        <div class="deck-nav">
+          <button class="circle-btn" id="deck-prev" aria-label="Projet précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+          <span class="mono" id="deck-count" aria-live="polite">01 / 05</span>
+          <button class="circle-btn" id="deck-next" aria-label="Projet suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
 
-<!-- ============================================
-     === CONTACT ===
-     ============================================ -->
-<section class="contact" id="contact">
-    <h2 class="section-title reveal">Me <span>Contacter</span></h2>
-    <p class="section-subtitle reveal">
-        Une idée de projet, une offre de stage ou simplement envie d'échanger ? Écrivez-moi directement par email.
-    </p>
+    <!-- ============ STACK MARQUEE ============ -->
+    <section class="marquee" aria-label="Technologies utilisées">
+      <div class="track">
+        <span class="chip"><img src="icons/rust.svg" alt="" loading="lazy">Rust</span>
+        <span class="chip"><span class="chip-dot"></span>Axum</span>
+        <span class="chip"><span class="chip-dot"></span>Tokio</span>
+        <span class="chip"><img src="icons/tauri.svg" alt="" loading="lazy">Tauri</span>
+        <span class="chip"><img src="icons/postgresql.svg" alt="" loading="lazy">PostgreSQL</span>
+        <span class="chip"><img src="icons/python.svg" alt="" loading="lazy">Python</span>
+        <span class="chip"><img src="icons/fastapi.svg" alt="" loading="lazy">FastAPI</span>
+        <span class="chip"><img src="icons/typescript.svg" alt="" loading="lazy">TypeScript</span>
+        <span class="chip"><img src="icons/vuedotjs.svg" alt="" loading="lazy">Vue.js</span>
+        <span class="chip"><img src="icons/react.svg" alt="" loading="lazy">React</span>
+        <span class="chip"><img src="icons/opencv.svg" alt="" loading="lazy">OpenCV</span>
+        <span class="chip"><img src="icons/docker.svg" alt="" loading="lazy">Docker</span>
+        <span class="chip"><img src="icons/git.svg" alt="" loading="lazy">Git</span>
+        <span class="chip"><img src="icons/neovim.svg" alt="" loading="lazy">Neovim</span>
+        <span class="chip"><img src="icons/linux.svg" alt="" loading="lazy">Linux</span>
+      </div>
+    </section>
 
-    <div class="contact-wrapper contact-wrapper--centered">
-        <div class="contact-info reveal">
-            <h3>Discutons de votre projet</h3>
-            <p>
-                Apprendre | Partager | Construire.
-            </p>
+    <!-- ============ A PROPOS / PARCOURS ============ -->
+    <section class="about" id="apropos">
+      <div class="about-grid">
+        <div class="quote-mark reveal" aria-hidden="true">“</div>
 
-            <a href="mailto:gossenahounou@gmail.com" class="mail-cta reveal">
-                <span class="mail-cta-icon"><i class='bx bx-envelope'></i></span>
-                <span class="mail-cta-text">
-                    <span class="mail-cta-label">Envoyez-moi un email</span>
-                    <span class="mail-cta-address">gossenahounou@gmail.com</span>
-                </span>
-                <span class="mail-cta-arrow"><i class='bx bx-right-arrow-alt'></i></span>
+        <div class="about-stage reveal">
+          <div class="about-card">
+
+            <div class="about-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+              <p class="serif-lg">Je transforme des idées en produits concrets.</p>
+              <div class="more">
+                <p>Étudiant en Mathématiques et Informatique à l'UVBF, je recherche un stage en développement logiciel pour mettre en pratique mon expérience des systèmes réseau et des architectures backend. Je conçois des applications performantes en Rust, TypeScript et Python, comme Toolé, une application de transfert de fichiers pair-à-pair.</p>
+              </div>
+              <button class="read-more mono" aria-expanded="false"><span>Tout lire </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+
+            <div class="about-panel" id="panel-path" role="tabpanel" aria-labelledby="tab-path" hidden>
+              <p class="serif-lg">Licence Mathématiques et Informatique.</p>
+              <div class="more">
+                <p>Spécialité Modélisation et Calcul Scientifique, à l'Université Virtuelle du Burkina Faso (UVBF), Ouagadougou. 2025 — aujourd'hui. Une formation axée sur les fondements mathématiques, l'algorithmique et la programmation appliquée à la modélisation scientifique.</p>
+                <ul class="tags"><li>Mathématiques</li><li>Algorithmique</li><li>Calcul scientifique</li></ul>
+              </div>
+              <button class="read-more mono" aria-expanded="false"><span>Tout lire </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+
+          </div>
+
+          <div class="name-tag">
+            <strong>Gosse Nahounou</strong>
+            <span class="mono">Étudiant @ UVBF · <a href="https://github.com/gosse123" target="_blank" rel="noopener">github.com/gosse123 ↗</a></span>
+          </div>
+        </div>
+
+        <div class="about-tabs" role="tablist" aria-label="Choisir une rubrique">
+          <button class="tab" id="tab-about" role="tab" aria-selected="true" aria-controls="panel-about" aria-label="À propos">
+            <img src="gosse-amur.png" alt="" onerror="this.remove()">
+            <span class="tab-fallback">G</span>
+          </button>
+          <button class="tab" id="tab-path" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-path" aria-label="Parcours">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACTIVITE GITHUB ============ -->
+    <section class="dark activity" id="activite">
+      <div class="activity-grid">
+        <div class="activity-left reveal">
+          <div class="bigs">
+            <div>
+              <div class="big" id="stat-total">—</div>
+              <p class="mono">Contributions · 12 mois</p>
+            </div>
+            <div>
+              <div class="big accent" id="stat-active">—</div>
+              <p class="mono">Jours actifs</p>
+            </div>
+          </div>
+
+          <div class="follow">
+            <span class="mono">Me suivre</span>
+            <a class="circle-btn" href="https://github.com/gosse123" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            <a class="circle-btn" href="https://www.linkedin.com/in/gosse-nahounou/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+            <a class="circle-btn" href="mailto:gossenahounou@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+          </div>
+
+          <div class="activity-cta">
+            <a class="btn-cream" href="CV.pdf" target="_blank" rel="noopener">Télécharger mon CV
+              <span class="btn-ico dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
             </a>
-
-            <div class="contact-detail">
-                <i class='bx bx-map'></i>
-                <div>
-                    <span>Localisation</span>
-                    <p>Ouagadougou, Burkina Faso</p>
-                </div>
-            </div>
-
-            <div class="contact-detail">
-                <i class='bx bxl-github'></i>
-                <div>
-                    <span>GitHub</span>
-                    <p>github.com/gosse123</p>
-                </div>
-            </div>
-
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/gosse-nahounou/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/gosse123" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-            </div>
+            <a class="btn-outline" href="https://github.com/gosse123" target="_blank" rel="noopener">
+              <span class="gh-dot"></span>Voir tout sur GitHub
+            </a>
+          </div>
         </div>
+
+        <div class="graph-panel reveal">
+          <div class="graph-head">
+            <span class="mono">Contributions GitHub · @gosse123</span>
+            <span class="mono" id="stat-best-wrap">Record : <b id="stat-best">—</b> / jour</span>
+          </div>
+          <div class="graph-scroll">
+            <div id="gh-graph" class="gh-graph" aria-busy="true"><p class="mono gh-loading">Chargement des contributions…</p></div>
+          </div>
+          <div class="legend mono" aria-hidden="true">
+            <span>Moins</span><i class="c" data-l="0"></i><i class="c" data-l="1"></i><i class="c" data-l="2"></i><i class="c" data-l="3"></i><i class="c" data-l="4"></i><span>Plus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="cta" id="contact">
+      <div class="cta-grid">
+        <h2 class="reveal">Et votre <em>projet<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 1, 62 15, 100 7 S 168 3, 197 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></em> ?</h2>
+
+        <div class="cta-side reveal">
+          <div class="svc-grid" role="group" aria-label="Choisissez ce qui vous intéresse">
+            <button class="svc" role="checkbox" aria-checked="false" data-label="Backend & API">
+              <span class="svc-top"><span>Backend & API</span><i class="radio"></i></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg>
+            </button>
+            <button class="svc" role="checkbox" aria-checked="false" data-label="Web">
+              <span class="svc-top"><span>Web</span><i class="radio"></i></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </button>
+            <button class="svc" role="checkbox" aria-checked="false" data-label="Desktop">
+              <span class="svc-top"><span>Desktop</span><i class="radio"></i></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg>
+            </button>
+            <button class="svc" role="checkbox" aria-checked="false" data-label="Réseau & P2P">
+              <span class="svc-top"><span>Réseau & P2P</span><i class="radio"></i></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+            </button>
+            <button class="svc" role="checkbox" aria-checked="false" data-label="Automatisation">
+              <span class="svc-top"><span>Automatisation</span><i class="radio"></i></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </button>
+            <button class="svc" role="checkbox" aria-checked="false" data-label="Calcul & Data">
+              <span class="svc-top"><span>Calcul & Data</span><i class="radio"></i></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></svg>
+            </button>
+          </div>
+
+          <p class="svc-summary mono" id="svc-summary" aria-live="polite"></p>
+
+          <div class="cta-actions">
+            <a class="btn-dark" id="svc-send" href="mailto:gossenahounou@gmail.com">Écrire à Gosse
+              <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+            </a>
+            <a class="alt-link" href="https://github.com/gosse123" target="_blank" rel="noopener">
+              <span class="circle-btn thin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+              <span class="mono">ou GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="dark footer">
+    <div class="footer-inner">
+      <h2>Apprendre. Partager. <em>Construire.</em></h2>
+      <div class="footer-icons">
+        <a class="circle-btn" href="mailto:gossenahounou@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        <a class="circle-btn" href="https://github.com/gosse123" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        <a class="circle-btn" href="https://www.linkedin.com/in/gosse-nahounou/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a class="circle-btn" href="#top" aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+      </div>
+      <p class="mono copy">© <span id="year">2026</span> Gosse Nahounou · Ouagadougou, Burkina Faso</p>
     </div>
-</section>
+    <a class="big-circle" href="mailto:gossenahounou@gmail.com" aria-label="M'écrire un email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+    </a>
+  </footer>
 
-<footer>
-    <div class="social-icons footer-social">
-        <a href="https://www.linkedin.com/in/gosse-nahounou/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/gosse123" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-    </div>
-    <p>&copy; <span id="year"></span> <span>Gosse Nahounou</span>. Tous droits réservés.</p>
-</footer>
-
-<div class="back-to-top" id="back-to-top" aria-label="Retour en haut">
-    <i class='bx bx-up-arrow-alt'></i>
-</div>
-
-<script src="script.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

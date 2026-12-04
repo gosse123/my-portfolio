@@ -1,0 +1,62 @@
+/* =====================================================
+   buttons.css — tous les boutons du site.
+   .btn-dark s'inverse naturellement avec le thème,
+   sauf dans le bloc vert (.cta) où une encres fixe
+   s'applique (voir contact.css).
+   ===================================================== */
+.btn-dark, .btn-cream {
+  display: inline-flex; align-items: center; gap: 18px;
+  padding: 9px 9px 9px 28px;
+  border-radius: 999px;
+  font-weight: 600; font-size: 1.05rem; letter-spacing: -.02em;
+  transition: transform .3s var(--ease);
+}
+.btn-dark { background: var(--ink); color: var(--bg); }
+.btn-cream { background: var(--fixed-cream); color: var(--fixed-ink); }
+.btn-dark:hover, .btn-cream:hover { transform: translateY(-3px); }
+.btn-ico {
+  display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  transition: transform .4s var(--ease);
+}
+.btn-ico.dark { background: var(--fixed-ink); color: var(--fixed-cream); }
+.btn-ico svg { width: 20px; height: 20px; }
+.btn-dark:hover .btn-ico, .btn-cream:hover .btn-ico { transform: rotate(45deg); }
+
+.btn-round, .circle-btn {
+  display: inline-grid; place-items: center;
+  border-radius: 50%;
+  transition: transform .3s var(--ease), background .3s, color .3s;
+}
+.btn-round { width: 64px; height: 64px; background: var(--accent); color: var(--accent-ink); }
+.btn-round svg { width: 28px; height: 28px; }
+.btn-round:hover { transform: scale(1.08) rotate(-8deg); }
+.circle-btn { width: 58px; height: 58px; border: 1px solid var(--line); }
+.circle-btn svg { width: 22px; height: 22px; }
+.circle-btn:hover { background: var(--ink); color: var(--bg); transform: translateY(-3px); }
+.dark .circle-btn:hover { background: var(--fixed-cream); color: var(--fixed-ink); }
+.circle-btn.thin { width: 56px; height: 56px; }
+
+.btn-line, .btn-accent {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 24px; border-radius: 999px;
+  font-weight: 600; font-size: .98rem; letter-spacing: -.01em;
+  transition: transform .3s var(--ease), background .3s;
+}
+.btn-line { border: 1px solid var(--line); }
+.btn-line svg { width: 16px; height: 16px; }
+.btn-line:hover { background: var(--hover-soft); transform: translateY(-2px); }
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-accent:hover { transform: translateY(-2px); background: var(--accent-hi); }
+
+/* bouton contour (bloc activité, toujours sombre) */
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 9px 26px 9px 9px; border: 1px solid var(--line); border-radius: 999px;
+  font-weight: 600; letter-spacing: -.02em; height: 64px;
+  transition: background .3s, transform .3s var(--ease);
+}
+.btn-outline:hover { background: var(--dark-soft); transform: translateY(-3px); }
+.gh-dot { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); position: relative; }
+.gh-dot::after { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: var(--fixed-ink); }

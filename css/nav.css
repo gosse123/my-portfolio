@@ -1,0 +1,99 @@
+/* =====================================================
+   nav.css — en-tête fixe, navigation en pilule,
+   bouton flottant, bascule de thème + voile d'animation.
+   ===================================================== */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px var(--pad);
+  pointer-events: none;
+}
+.nav > * { pointer-events: auto; }
+.logo, .nav-cv, .pill-nav, .theme-toggle {
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+.logo {
+  padding: 9px 20px; border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  font-weight: 700; letter-spacing: -.04em; font-size: 1.15rem;
+}
+.logo span { color: var(--accent-deep); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.nav-cv {
+  padding: 10px 22px; border-radius: 999px;
+  background: var(--ink); color: var(--bg);
+  font-weight: 600; font-size: .95rem; letter-spacing: -.01em;
+  transition: transform .3s var(--ease);
+}
+.nav-cv:hover { transform: translateY(-2px); }
+.pill-nav {
+  position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 5px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.pill-nav a {
+  position: relative;
+  padding: 9px 18px 9px 18px;
+  border-radius: 999px;
+  font-size: .95rem; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+  transition: background .3s;
+}
+.pill-nav a::before {
+  content: ''; width: 0; height: 6px; border-radius: 50%; background: var(--accent-deep);
+  transition: width .3s var(--ease);
+}
+.pill-nav a.is-active::before { width: 6px; }
+.pill-nav a:hover { background: var(--hover-soft); }
+
+.fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 60;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--glass); color: var(--ink);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 12px 30px -10px var(--shadow);
+  transition: transform .3s var(--ease);
+}
+.fab:hover { transform: scale(1.08) rotate(-6deg); }
+.fab svg { width: 24px; height: 24px; }
+
+/* --- bascule de thème (clair / sombre) --- */
+.theme-toggle {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: transform .3s var(--ease), background .3s, color .3s;
+}
+.theme-toggle:hover { transform: rotate(-12deg) scale(1.06); }
+.theme-toggle svg { width: 20px; height: 20px; grid-area: 1 / 1; }
+.theme-toggle .ico-sun { color: var(--sun); }
+.theme-toggle .ico-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .ico-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .ico-moon { display: block; color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .ico-sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .ico-moon { display: block; color: var(--ink); }
+}
+/* petit pop à chaque changement de mode (data-theme posé par le JS) */
+:root[data-theme] .theme-toggle svg { animation: icon-pop .45s var(--ease); }
+@keyframes icon-pop {
+  0% { transform: rotate(-90deg) scale(.4); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* voile circulaire lancé depuis le bouton lors du changement de mode */
+.theme-wipe {
+  position: fixed; z-index: 300;
+  width: 4px; height: 4px; border-radius: 50%;
+  pointer-events: none;
+}

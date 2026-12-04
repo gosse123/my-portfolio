@@ -1,0 +1,65 @@
+/* =====================================================
+   about.css — section « À propos / Parcours ».
+   ===================================================== */
+.about { padding: clamp(80px, 11vw, 150px) var(--pad); overflow: hidden; }
+.about-grid {
+  display: grid; grid-template-columns: minmax(90px, .6fr) minmax(0, 2.4fr);
+  grid-template-areas: "quote stage" "tabs stage";
+  gap: 0 clamp(20px, 4vw, 60px);
+  align-items: start;
+}
+.quote-mark {
+  grid-area: quote;
+  font-family: var(--serif); font-size: clamp(8rem, 16vw, 15rem);
+  line-height: .8; color: var(--accent-deep);
+}
+.about-stage { grid-area: stage; position: relative; padding-bottom: 70px; }
+.about-card {
+  background: var(--surface); border-radius: 40px 40px 40px 120px;
+  padding: clamp(28px, 4vw, 56px);
+  box-shadow: 0 40px 70px -40px var(--shadow);
+  transform: rotate(-1.1deg);
+  border: 1px solid var(--hair-faint);
+}
+.serif-lg {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  line-height: 1.02; letter-spacing: -.025em;
+  max-width: 20ch;
+}
+.more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+.more > * { overflow: hidden; min-height: 0; }
+.about-panel.open .more { grid-template-rows: 1fr; }
+.more p { margin-top: 22px; color: var(--muted); max-width: 58ch; }
+.more .tags { margin-top: 18px; }
+.more > :first-child { padding-top: 0; }
+.read-more { margin-top: 26px; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.read-more svg { width: 16px; height: 16px; transition: transform .3s; }
+.about-panel.open .read-more svg { transform: rotate(180deg); }
+
+/* étiquette de nom : encres fixes, sombre dans les deux modes */
+.name-tag {
+  position: absolute; right: 0; bottom: 0;
+  background: var(--fixed-ink); color: var(--fixed-cream);
+  padding: 22px 30px; border-radius: 28px 28px 40px 28px;
+  transform: rotate(1deg);
+  display: grid; gap: 6px;
+  box-shadow: 0 30px 50px -30px var(--dark-shadow);
+}
+.name-tag strong { font-size: 1.25rem; letter-spacing: -.03em; }
+.name-tag .mono { color: var(--dark-mono-3); }
+.name-tag a { color: var(--accent); }
+
+.about-tabs { grid-area: tabs; display: flex; gap: 14px; margin-top: 30px; align-self: end; }
+.tab {
+  position: relative; width: 78px; height: 78px; border-radius: 50%;
+  overflow: hidden; display: grid; place-items: center;
+  border: 2px solid transparent; outline: 1px solid var(--line); outline-offset: 0;
+  background: var(--surface-2); filter: grayscale(1); opacity: .65;
+  transition: filter .3s, opacity .3s, border-color .3s, transform .3s var(--ease);
+}
+.tab[aria-selected="true"] { filter: none; opacity: 1; border-color: var(--accent-deep); outline-color: transparent; }
+.tab:hover { transform: scale(1.06); }
+.tab img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+.tab-fallback { font-family: var(--serif); font-size: 2.2rem; color: var(--accent-deep); }
+.tab svg { width: 30px; height: 30px; }

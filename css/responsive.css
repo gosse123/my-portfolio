@@ -1,0 +1,44 @@
+/* =====================================================
+   responsive.css — points de rupture et mouvement réduit.
+   960 px : hero / activité / contact en une colonne,
+            navigation devient un dock en bas.
+   620 px : cartes de contact sur deux colonnes, etc.
+   ===================================================== */
+@media (max-width: 960px) {
+  .hero, .activity-grid, .cta-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: auto; padding-top: 120px; }
+  .deck-wrap { margin: 20px auto 0; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "quote" "stage" "tabs"; }
+  .quote-mark { font-size: 9rem; height: 100px; }
+  .about-tabs { margin-top: 10px; }
+  .name-tag { position: relative; margin: -24px 0 0 auto; width: max-content; max-width: 92%; }
+  .about-stage { padding-bottom: 0; }
+  .fab { display: none; }
+  .pill-nav { position: fixed; top: auto; bottom: 16px; }
+  /* le dock en bas ne doit jamais masquer le contenu */
+  body { padding-bottom: 96px; }
+  .footer { padding-bottom: 130px; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc { min-height: 150px; font-size: 1.05rem; }
+  .pill-nav a { padding: 9px 12px; font-size: .88rem; }
+  .pill-nav a::before { display: none; }
+  .pill-nav a.is-active { background: var(--ink); color: var(--bg); }
+  .deck { aspect-ratio: 1 / 1.25; }
+  .proj-card { gap: 12px; }
+  .shot { min-height: 52px; }
+  .proj-card h2 { max-width: none; }
+  .copy { max-width: 20ch; }
+  .big-circle { width: 170px; right: -40px; bottom: -70px; }
+}
+
+/* --- mouvement réduit : toute animation respecte cette règle --- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .track { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .drag-hint, .theme-toggle, .svc-summary { transition: none; }
+  * { transition-duration: .01ms !important; }
+}

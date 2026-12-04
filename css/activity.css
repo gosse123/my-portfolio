@@ -1,0 +1,61 @@
+/* =====================================================
+   activity.css — bloc sombre « Activité GitHub » :
+   statistiques, panneau du graphe, cases, serpent.
+   Les couleurs de ce bloc sont fixes (encres --dark-*),
+   il est sombre dans les deux modes.
+   ===================================================== */
+.dark { --line: var(--dark-line); background: var(--dark-bg); color: var(--dark-fg); position: relative; }
+.dark .mono { color: var(--dark-mono); }
+.activity { padding: clamp(80px, 10vw, 140px) var(--pad); }
+.activity-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(36px, 5vw, 90px); align-items: center; }
+.bigs { display: flex; gap: clamp(32px, 5vw, 80px); flex-wrap: wrap; }
+.big {
+  font-size: clamp(4.2rem, 9vw, 8rem); font-weight: 700;
+  letter-spacing: -.07em; line-height: .88;
+  font-variant-numeric: tabular-nums;
+}
+.big.accent { color: var(--accent); }
+.bigs .mono { margin-top: 16px; }
+.follow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 44px 0 30px; }
+.follow .mono { margin-right: 10px; }
+.activity-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+.graph-panel {
+  background: var(--dark-veil);
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  padding: clamp(20px, 2.6vw, 36px);
+}
+.graph-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.graph-head b { color: var(--accent); font-weight: 500; }
+.graph-scroll { overflow-x: auto; padding-bottom: 6px; }
+.gh-graph { min-width: 640px; position: relative; }
+.gh-loading { padding: 40px 0; }
+.months { display: grid; grid-template-columns: repeat(var(--weeks), 1fr); gap: 3px; margin-bottom: 8px; height: 14px; }
+.months span { font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dark-mono-2); white-space: nowrap; }
+.cells { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-template-columns: repeat(var(--weeks), 1fr); gap: 3px; }
+.c { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--dark-cell); transition: opacity .3s .12s linear; }
+.c.pad { background: transparent; }
+.c[data-l="1"] { background: var(--gh-1); }
+.c[data-l="2"] { background: var(--gh-2); }
+.c[data-l="3"] { background: var(--gh-3); }
+.c[data-l="4"] { background: var(--gh-4); }
+.cells .c:not(.pad):hover { outline: 1px solid var(--dark-fg); outline-offset: 1px; }
+.legend { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 18px; }
+.legend .c { width: 13px; }
+.legend span { margin: 0 6px; font-size: .62rem; }
+.gh-fallback { display: grid; gap: 18px; justify-items: start; }
+.gh-fallback p { color: var(--dark-text); max-width: 46ch; }
+.gh-fallback a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.gh-fallback img { background: var(--fixed-cream); border-radius: 16px; padding: 14px; width: 100%; }
+
+/* --- serpent qui mange les contributions --- */
+.snake { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.snake i {
+  position: absolute; top: 0; left: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  will-change: transform;
+}
+.snake i:first-child { background: var(--gh-4); }
+.c.is-eaten { opacity: 0; transition: opacity .18s linear; }

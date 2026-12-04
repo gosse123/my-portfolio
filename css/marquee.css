@@ -1,0 +1,25 @@
+/* =====================================================
+   marquee.css — bandeau de technologies défilant.
+   Les icônes sont des SVG locaux (dossier icons/) dans
+   leur couleur de marque ; voir docs/03-stack.md.
+   ===================================================== */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--veil); }
+.track { --gap: 14px; display: flex; gap: var(--gap); width: max-content; padding: 22px var(--gap) 22px 0; animation: scroll 46s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+.chip {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 10px 22px 10px 12px; border-radius: 18px;
+  background: var(--surface-2); border: 1px solid var(--hair-soft);
+  font-weight: 600; letter-spacing: -.02em; white-space: nowrap;
+}
+.chip img, .chip-dot { width: 30px; height: 30px; padding: 6px; border-radius: 10px; background: var(--bg); }
+.chip-dot { position: relative; }
+.chip-dot::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--accent-deep); }
+
+/* Rust a une marque noire : invisible sur un fond sombre,
+   on inverse donc son icône uniquement en mode sombre. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chip img[src$="rust.svg"] { filter: invert(1); }
+}
+:root[data-theme="dark"] .chip img[src$="rust.svg"] { filter: invert(1); }
