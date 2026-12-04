@@ -43,7 +43,7 @@ Si tu changes `--accent`, modifie aussi les 5 niveaux du graphe (`--gh-1` à `--
 
 ## Modifier les projets
 
-Dans `index.html`, chaque projet est un bloc `<article class="proj-card">` (titre, description, technologies, visuel `.shot`, liens). Pour en ajouter un, copie un bloc : le compteur « 01 / 05 » se met à jour tout seul (pense à la pastille « 5 projets » du hero). Pour remplacer le visuel SVG par une vraie capture d'écran, voir `docs/07-visuels.md`.
+Dans `index.html`, chaque projet est un bloc `<article class="proj-card">` (titre, description, technologies, visuel `.shot`, liens). Pour en ajouter un, copie un bloc : le compteur « 01 / NN » se met à jour tout seul (pense à la pastille « N projets » du hero). Les vraies captures d'écran vont dans `projects/` ; pour le cas général (avec repli si l'image manque), voir `docs/07-visuels.md`.
 
 ## Déploiement sur Render
 

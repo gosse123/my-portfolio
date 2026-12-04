@@ -67,9 +67,10 @@ n'est pas concerné.
 1. Copier un bloc `<article class="proj-card">` dans `index.html`.
 2. Les `data-pos` du HTML ne sont que cosmétiques : `deck.js` les recalcule
    à chaque rendu (`pos = (index - courant) % nombre`).
-3. Le compteur « 01 / 05 » se met à jour tout seul (basé sur le nombre de
-   cartes). Ajuster les pastilles du hero (« 5 projets ») à la main.
-4. Voir `07-visuels.md` pour le visuel de la carte.
+3. Le compteur « 01 / NN » se met à jour tout seul (basé sur le nombre de
+   cartes). Ajuster les pastilles du hero (« N projets ») à la main.
+4. Visuel : SVG en ligne dans `.shot`, ou vraie capture dans `projects/`
+   (voir `07-visuels.md`).
 
 ## Ajouter une technologie au bandeau
 

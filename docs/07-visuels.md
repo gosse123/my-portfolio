@@ -19,11 +19,15 @@ boutons** :
 
 - `.shot` occupe l'espace restant (`flex: 1`, hauteur 76-240 px) : **le vide
   est comblé**, les boutons restent collés en bas.
-- Le visuel actuel est un **SVG dessiné à la main** (abstrait, dans la
-  palette du site, adaptatif aux deux modes car il utilise `currentColor`
-  et les variables CSS). Il est décoratif : `aria-hidden`.
+- Les visuels des cartes 01 à 05 sont des **SVG dessinés à la main**
+  (abstraits, dans la palette du site, adaptatifs aux deux modes car ils
+  utilisent `currentColor` et les variables CSS). Ils sont décoratifs :
+  `aria-hidden="true"`.
+- La carte 06 (**Evoluno**) utilise une **vraie capture** :
+  `projects/evoluno.jpg` (964×733, 100 Ko) — sans `aria-hidden`, avec un
+  `alt` réel, puisque l'image apporte une information.
 - Les générations d'images par IA ont échoué dans la session de travail
-  (service indisponible) : ces SVG sont le repli demandé.
+  (service indisponible) : les SVG sont le repli demandé.
 
 ## Remplacer par une vraie capture d'écran
 
@@ -37,7 +41,11 @@ boutons** :
 ```
 
 3. Renseigner un `alt` réel (c'est une vraie capture, elle doit être
-   décrite) ; pour un visuel purement décoratif, `alt=""`.
+   décrite) ; pour un visuel purement décoratif, `alt=""` et
+   `aria-hidden="true"` sur `.shot`.
+4. Le slot est large et bas : `.shot img` utilise `object-fit: cover` avec
+   `object-position: center top` pour garder l'en-tête de la capture visible.
+   Un recadrage différent se règle ici, pas dans le HTML.
 
 ## Cas « aucune image »
 

@@ -44,7 +44,7 @@ deux modes et aux trois largeurs demandées (390, 768, 1440 px).
 - [ ] Indicateur « Glisser » disparaît au premier geste ou après 4 s.
 - [ ] Aucun clic parasite sur les liens/boutons après un glissement.
 - [ ] Flèches ←/→ au clavier ; une seule carte focalisable (`inert`).
-- [ ] Compteur « 01 / 05 » cohérent, `aria-live` annoncé.
+- [ ] Compteur « 01 / NN » cohérent avec le nombre de cartes, `aria-live` annoncé.
 
 ## 4. Graphe et serpent
 
