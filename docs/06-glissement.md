@@ -25,14 +25,16 @@ cartes. » Le brief technique détaille le comportement attendu.
 
 - **Validation** si `|écart| > 25 %` de la largeur **ou** vitesse
   `> 0,5 px/ms` → fonction `move(dir)` :
-  - la carte sort sur le côté (`translateX ∓120 %`, rotation, fondu,
-    0,5 s `--ease`) puis rejoint le fond de la pile ;
-  - pour « précédent » : l'ancienne carte **revient depuis le bord gauche**
+  - la carte sort **dans le sens du geste** (`translateX ±120 %`, rotation,
+    fondu, 0,5 s `--ease`) puis rejoint le fond de la pile ;
+  - pour « précédent » : l'ancienne carte **revient depuis le bord droit**
     en entrant au centre ;
   - la pile avance (transition 0,7 s transform / 0,5 s opacité) ;
   - nettoyage des styles en ligne après la transition (`no-anim`, reflow).
 - Sinon : retour en place (mêmes transitions).
-- **Gauche = projet suivant, droite = précédent.**
+- **Droite = projet suivant, gauche = précédent** (demande explicite de
+  Gosse : le sens du doigt commande, la carte poursuit vers le bord qu'on
+  a tiré).
 
 ### Partage avec les boutons et le clavier
 
@@ -69,7 +71,10 @@ Boutons précédent/suivant et flèches ←/→ appellent **la même fonction
 ## Critères d'acceptation
 
 - [ ] Relâcher à 10 % de la largeur → la carte revient.
-- [ ] Relâcher à 40 % → projet suivant.
+- [ ] Glisser vers la **droite** à 40 % → projet suivant ; vers la **gauche**
+      → projet précédent.
+- [ ] La carte de devant poursuit toujours dans le sens du doigt au
+      relâchement (aucun contre-sens visuel).
 - [ ] Gestes fluides sur téléphone d'entrée de gamme.
 - [ ] Défilement vertical possible en touchant la pile.
 - [ ] Les deux boutons de chaque carte restent utilisables souris, doigt,

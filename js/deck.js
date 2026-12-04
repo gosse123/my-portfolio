@@ -102,14 +102,14 @@ if (deck) {
     deck.classList.remove('is-dragging');
     front.classList.add('is-exiting');
     front.style.transition = 'transform .5s var(--ease), opacity .5s var(--ease)';
-    front.style.transform = `translateX(${dir * -120}%) rotate(${dir * -8}deg)`;
+    front.style.transform = `translateX(${dir * 120}%) rotate(${dir * 8}deg)`;
     front.style.opacity = '0';
     resetVars();
 
-    /* 2. le précédent revient depuis le bord gauche */
+    /* 2. le précédent revient depuis le bord droit */
     if (dir === -1) {
       entering.style.transition = 'none';
-      entering.style.transform = 'translateX(-110%) rotate(-6deg)';
+      entering.style.transform = 'translateX(110%) rotate(6deg)';
       entering.style.opacity = '0';
       entering.style.zIndex = '6';
       void entering.offsetWidth;
@@ -164,7 +164,7 @@ if (deck) {
       const k = Number(c.dataset.pos);
       if (!k) return;
       const from = K(k);
-      const to = p < 0 ? K(k - 1) : K(k + 1);
+      const to = p > 0 ? K(k - 1) : K(k + 1);
       c.style.transform =
         `translateY(${lerp(from.ty, to.ty, u)}px) scale(${lerp(from.sc, to.sc, u)}) rotate(${lerp(from.rot, to.rot, u)}deg)`;
       c.style.opacity = String(lerp(from.op, to.op, u));
@@ -232,7 +232,7 @@ if (deck) {
     suppressClick = Math.abs(dx) > 5;
     const w = deck.clientWidth || 1;
     const pass = Math.abs(dx) > w * 0.25 || Math.abs(vel) > 0.5;
-    if (pass) move(dx < 0 ? 1 : -1); /* gauche : suivant, droite : précédent */
+    if (pass) move(dx > 0 ? 1 : -1); /* droite : suivant, gauche : précédent */
     else springBack();               /* retour en place */
   };
 
