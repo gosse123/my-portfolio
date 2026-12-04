@@ -148,10 +148,8 @@ if (deck) {
   let sx = 0, sy = 0, dx = 0, vel = 0, lastX = 0, lastT = 0;
   let raf = 0, pending = null, suppressClick = false;
 
-  const applyDrag = () => {
-    raf = 0;
-    if (pending === null) return;
-    const d = pending;
+  /* habillage partagé : variables --dx/--drot/--dop + cartes du fond */
+  const paint = (d) => {
     const w = deck.clientWidth || 1;
     deck.style.setProperty('--dx', d + 'px');
     deck.style.setProperty('--drot', (reduced() ? 0 : Math.max(-8, Math.min(8, d / 20))) + 'deg');
@@ -169,6 +167,11 @@ if (deck) {
         `translateY(${lerp(from.ty, to.ty, u)}px) scale(${lerp(from.sc, to.sc, u)}) rotate(${lerp(from.rot, to.rot, u)}deg)`;
       c.style.opacity = String(lerp(from.op, to.op, u));
     });
+  };
+  const applyDrag = () => {
+    raf = 0;
+    if (pending === null) return;
+    paint(pending);
   };
   const schedule = (d) => { pending = d; if (!raf) raf = requestAnimationFrame(applyDrag); };
 
@@ -246,6 +249,42 @@ if (deck) {
     e.preventDefault();
     e.stopPropagation();
   }, true);
+
+  /* ---------- molette / trackpad à deux doigts ---------- */
+  /* Au survol de la pile, un défilement horizontal change de projet
+     comme un glissement du doigt : la carte suit l'écart (mêmes
+     variables --dx etc.), puis bascule au-delà de 50 px. Un seul
+     geste = un projet : les événements suivants (doigts + élan)
+     sont ignorés jusqu'au repos de 180 ms. Le geste vertical reste
+     libre pour faire défiler la page. deltaX > 0 = doigts vers la
+     droite = projet suivant (sens classique ; à inverser si le
+     défilement naturel est activé). Voir docs/06-glissement.md. */
+  let wAcc = 0, wTimer = 0, wLocked = false, wPainted = false;
+  const wheelIdle = () => {
+    const painted = wPainted;
+    wAcc = 0; wPainted = false; wLocked = false;
+    stopRaf();
+    if (painted && !busy && !dragging) springBack();
+  };
+  deck.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; /* vertical : page */
+    e.preventDefault(); /* sinon le tactile peut faire retour/arrière */
+    clearTimeout(wTimer);
+    wTimer = setTimeout(wheelIdle, 180); /* repos du geste : doigts + élan */
+    if (busy || dragging) return;
+    if (wLocked) return; /* un geste = un projet */
+    killHint();
+    const scale = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerWidth : 1;
+    wAcc += e.deltaX * scale;
+    wPainted = true;
+    schedule(Math.max(-130, Math.min(130, wAcc)));
+    if (Math.abs(wAcc) >= 50) {
+      const dir = wAcc > 0 ? 1 : -1;
+      wAcc = 0; wPainted = false; wLocked = true;
+      stopRaf(); /* pas de peinture résiduelle pendant la sortie */
+      move(dir);
+    }
+  }, { passive: false });
 
   render();
 }

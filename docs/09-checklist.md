@@ -38,7 +38,9 @@ deux modes et aux trois largeurs demandées (390, 768, 1440 px).
 
 - [ ] Souris : glisser > 25 % ou vite → projet suivant ; < 25 % → retour.
 - [ ] Doigt : même comportement ; le défilement vertical reste possible.
-- [ ] Gauche = suivant, droite = précédent ; boutons et flèches identiques.
+- [ ] Droite = suivant, gauche = précédent ; boutons et flèches identiques.
+- [ ] Trackpad : deux doigts horizontaux au survol → bascule ; un geste =
+      un projet ; le vertical fait défiler la page.
 - [ ] Indicateur « Glisser » disparaît au premier geste ou après 4 s.
 - [ ] Aucun clic parasite sur les liens/boutons après un glissement.
 - [ ] Flèches ←/→ au clavier ; une seule carte focalisable (`inert`).

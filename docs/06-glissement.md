@@ -36,6 +36,28 @@ cartes. » Le brief technique détaille le comportement attendu.
   Gosse : le sens du doigt commande, la carte poursuit vers le bord qu'on
   a tiré).
 
+### Trackpad et molette (deux doigts)
+
+Demande de Gosse : « quand le curseur est sur la carte, on puisse basculer
+entre les projets avec les deux doigts, comme un glissement normal ».
+
+- Écoute `wheel` sur la pile (`js/deck.js`), **uniquement horizontal**
+  (`|deltaX| > |deltaY|`) : le vertical continue de faire défiler la page.
+- `preventDefault()` sur l'horizontal : sans ça, un geste tactile du
+  navigateur peut déclencher retour/arrière.
+- L'écart accumulate **suit la carte** (même `paint()` que le doigt :
+  `--dx`, `--drot`, `--dop`, cartes du fond) ;
+- **bascule au-delà de 50 px** (deltaX converti si le navigateur livre
+  des lignes : `deltaMode` × 40) ;
+- **un geste = un projet** : après la bascule, les événements suivants
+  (doigts + élan du trackpad) sont ignorés jusqu'à **180 ms sans événement** ;
+- petit écart non validé → retour en place (`springBack`) ;
+- `deltaX > 0` (doigts vers la droite en défilement classique) =
+  **projet suivant**, comme le glissement du doigt. Si le visiteur utilise
+  le défilement naturel, le sens paraîtra inversé : une seule comparaison
+  à changer dans le handler `wheel`.
+- Indicateur « Glisser » masqué au premier geste aussi.
+
 ### Partage avec les boutons et le clavier
 
 Boutons précédent/suivant et flèches ←/→ appellent **la même fonction
